@@ -3,13 +3,12 @@ import { Pool } from "pg";
 import service from "../service.ts";
 
 // All configuration arrives through the Composer service node:
-// the database URL is the APP_DATABASE_URL platform secret (input),
+// the database comes from the service's rawPostgres dependency (db.url),
 // the port is the reserved service port. No process.env reads.
-const input = service.input();
-const dbUrl = input.appDatabaseUrl.expose();
+const { db } = service.load();
 const port = service.port();
 
-const pool = new Pool({ connectionString: dbUrl, max: 2, idleTimeoutMillis: 10000 });
+const pool = new Pool({ connectionString: db.url, max: 2, idleTimeoutMillis: 10000 });
 
 async function heartbeat(): Promise<{ id: number; ts: string; total: number }> {
   await pool.query(
