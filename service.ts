@@ -1,17 +1,10 @@
 import node from "@prisma/composer/node";
 import { rawHttpContract } from "@prisma/composer/http";
-import { secretString } from "@prisma/composer/arktype";
-import { compute } from "@prisma/composer-prisma-cloud";
-import { type } from "arktype";
-
-const heartbeatInput = type({
-  appDatabaseUrl: secretString(),
-});
+import { compute, rawPostgres } from "@prisma/composer-prisma-cloud";
 
 export default compute({
   name: "heartbeat",
-  deps: {},
-  input: heartbeatInput,
+  deps: { db: rawPostgres() },
   build: node({ module: import.meta.url, entry: "./dist/server.mjs" }),
   expose: { http: rawHttpContract },
 });
