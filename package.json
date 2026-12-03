@@ -1,1 +1,38 @@
-{"dependencies":{"pg":"^8.13.1","temporal-polyfill":"^1.0.9"},"description":"Tiny keep-alive service for the Prisma Postgres demo database (one heartbeat endpoint that writes a row per call).","devDependencies":{"@prisma/composer":"latest","@prisma/composer-prisma-cloud":"latest","@types/node":"^22.0.0","@types/pg":"^8.11.0","arktype":"^2.2.10","esbuild":"^0.28.2","prisma":"latest","typescript":"^5.6.0"},"engines":{"node":">=22"},"name":"prisma-heartbeat","private":true,"scripts":{"build":"esbuild src/server.ts --bundle --platform=node --format=esm --outfile=dist/server.mjs","dev":"prisma dev","start":"node dist/server.mjs","typecheck":"tsc --noEmit -p tsconfig.json"},"type":"module","version":"1.0.0"}
+{
+  "dependencies": {
+    "@prisma/composer": "0.40.0",
+    "@prisma/composer-prisma-cloud": "0.40.0",
+    "@prisma/orm-postgres": "8.0.0-rc.25",
+    "effect": "4.1.4",
+    "pg": "^8.22.0",
+    "temporal-polyfill": "^1.0.9"
+  },
+  "description": "Tiny keep-alive service for the Prisma Postgres demo database (one heartbeat endpoint that writes a row per call).",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.20.0",
+    "arktype": "^2.2.10",
+    "esbuild": "^0.28.2",
+    "prisma": "8.0.0-rc.35",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "name": "prisma-heartbeat",
+  "overrides": {
+    "@effect/platform-bun": "4.1.4",
+    "@effect/platform-node": "4.1.4",
+    "@effect/platform-node-shared": "4.1.4",
+    "effect": "4.1.4"
+  },
+  "private": true,
+  "scripts": {
+    "build": "esbuild src/server.ts --bundle --platform=node --format=esm --outfile=dist/server.mjs",
+    "dev": "prisma dev",
+    "start": "node dist/server.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
